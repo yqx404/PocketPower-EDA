@@ -135,7 +135,7 @@ def emit(folder,full=False):
         label(10.25,22,"ANTENNA / NO BOARD",13)
         for x,y,t in [(5,1.25,"USB ^"),(4,2.7,"OUTER"),(12,1.55,"1"),(14.7,2.86,"-"),
             (16.4,2.86,"+"),(3.6,9,"SW"),(4.85,6.1,"T"),(16,13.2,"D2"),
-            (16,14.7,"K UP"),(8.35,12.65,"1"),(10.25,17.85,"POCKET  B1   /   TEST"),
+            (16,14.7,"K UP"),(8.35,12.65,"1"),(10.25,17.85,"POCKET  B1a  /   TEST"),
             (16.6,4.99,"SYS")]:
             label(x,y,t,size=.68)
     else:
@@ -167,4 +167,5 @@ if __name__=="__main__":
     if verify():
         raise ValueError(verify())
     emit(Path(sys.argv[1]),"--full" in sys.argv)
+
 

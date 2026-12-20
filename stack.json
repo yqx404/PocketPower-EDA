@@ -11,7 +11,7 @@
   "min_v": 3.2,
   "efficiency": 0.85,
   "margin": 1.1,
-  "charge_ma": 56,
+  "charge_ma": 59,
   "max_charge_ma": null,
   "continuous_ma": null,
   "protected": null,
@@ -27,3 +27,4 @@
     "reserve": 2
   }
 }
+
