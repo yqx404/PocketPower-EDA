@@ -1,0 +1,30 @@
+{
+  "width": 20.5,
+  "length": 25,
+  "rf": 6,
+  "pcb_w": 20.5,
+  "pcb_h": 25,
+  "pack_w": 12,
+  "pack_h": 18,
+  "rail_v": 5.1,
+  "rail_ma": 550,
+  "min_v": 3.0,
+  "efficiency": 0.85,
+  "margin": 1.1,
+  "charge_ma": 59,
+  "max_charge_ma": null,
+  "continuous_ma": null,
+  "protected": null,
+  "isolation_verified": false,
+  "dimensions_verified": false,
+  "thickness": 5,
+  "stack": {
+    "spacing": 17.78,
+    "strip": 2.54,
+    "side": 1.62,
+    "end": 0.5,
+    "gap": 7,
+    "reserve": 2
+  },
+  "rf_mode": "internal"
+}

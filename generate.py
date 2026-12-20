@@ -2,27 +2,11 @@ from carrier import *
 from copper import verify
 from time import time
 
-stamp=int(time()*1000)
-client=uid()
+from native import record, document, poly, attr, common
 pcb=[]
 lib=[]
 sch=[]
 symbols=[]
-common=dict(partitionId="",groupId=0,locked=False,zIndex=-1)
-def record(dst,t,a,key=None):
-    ident=key or uid()
-    dst.append(js(dict(type=t,ticket=len(dst)+1,id=ident))+"||"+js(a)+"|")
-    return ident
-
-def document(kind,key,title,body,**meta):
-    top=js(dict(type="DOCHEAD",ticket=len(body)+3))+"||"+js(dict(docType=kind,client=client,
-        uuid=key,updateTime=stamp,version=str(stamp),editVersion="4.1.128",user={}))+"|"
-    return [top,js(dict(type="META",ticket=len(body)+2,id="META"))+"||"+js(dict(title=title,source="",**meta))+"|",*body]
-
-def poly(dst,z,x,y,w,h,r=0):
-    record(dst,"POLY",dict(**common,netName="",layerId=z,width=mil(.1),
-           path=["R",mil(x),mil(y),mil(w),mil(h),0,mil(r)],polyType="NORMAL",specialColor=None))
-
 def label(x,y,txt,z=3,size=.8):
     record(pcb,"STRING",dict(**common,layerId=z,x=mil(x),y=mil(H-y),text=txt,fontFamily="default",
         fontSize=mil(size),strokeWidth=mil(.13),bold=0,italic=0,origin="CENTER_MIDDLE",angle=0,
@@ -53,14 +37,6 @@ def component(ref,value,x,y,pins,f,d,cid):
     for i,(_,n,_) in enumerate(pins,1):
         record(pcb,"PAD_NET",dict(partitionId="",padNet=n if n!="-" else "",padLen=None,
             propagationDelay=None,attrsMap={}),js(["PAD_NET",k,str(i),"e"+str(i)]))
-
-def attr(dst,k,v,parent,x=None,y=None,part=None,color="#194D50",size=9):
-    a=dict(x=x,y=y,rotation=0,color=color,fontFamily="Arial",fontSize=size,fontWeight=False,italic=False,
-           underline=False,align="LEFT_MIDDLE",value=v,keyVisible=False,valueVisible=x is not None,
-           key=k,fillColor=None,parentId=parent,zIndex=None,yAxisDirection="up")
-    if part:
-        a.update(partId=part,locked=False)
-    record(dst,"ATTR",a)
 
 def stext(x,y,value,size=12):
     record(sch,"TEXT",dict(x=x,y=y,rotation=0,color="#135957",fontFamily="Arial",fontSize=size,fontWeight=True,
