@@ -52,3 +52,23 @@ python -B -m unittest -v
 ~~~
 
 examples.json 是三个模拟输入，无真实报价。预期 A 待查，B 放电缺口 701 mA，C 尺寸越界。新样本填写整包长宽和厚度（mm）、容量（mAh）、含运费分摊单价（yuan），以及整包持续放电、最大允许充电电流（mA）和保护情况。未知电流或价格可留 null。结果按 fit、review、exclude 分组，组内先按价格再按体积排序。报价缺失排在组末。厚度只参与体积计算。容量不能代替放电能力，fit 只表示通过当前参数检查。实物隔离与尺寸未核实时仍会标为 review。
+
+## B1 夹层供电板
+
+[装配与验证说明](B1.md) · [重开后的网表检查](B1-check.json)
+
+B1 为固定板型的双层布线案例，与前面的 A2 参数化机械草图独立。运行目录为仓库根目录。先在 Python 环境装入 Shapely 和 PyMuPDF，再按顺序运行。输出目录必须不存在。验证脚本仅用于新生成的测试工程，带 --fill 的命令会保存工程，重开会更新本地报告和预览。
+
+~~~powershell
+python -m pip install shapely==2.1.2 pymupdf==1.28.2
+python -B budget.py stack.json
+python -B generate.py ABrobot-16 --full
+python -B validate.py ABrobot-16
+python -B generate.py Pocket-B1
+python -B validate.py Pocket-B1 --fill
+python -B validate.py Pocket-B1
+python -B audit_b1.py Pocket-B1
+python -B fit.py Fit-B1.pdf
+~~~
+
+预算检查预期返回 1，五项未确认。参考工程应读到 16 个孔，B1 应读到 58 个焊盘且三份脚号网络一致。fit.py 输出 A4 实际尺寸比对图。不要将图形和网表检查通过当成实物验证完成。
