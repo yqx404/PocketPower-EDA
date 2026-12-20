@@ -1,0 +1,10 @@
+{
+  "refs": 20,
+  "pins": 58,
+  "routes": 71,
+  "vias": 15,
+  "erc": 0,
+  "drc": 0,
+  "rats": 0,
+  "matching_pin_maps": true
+}
