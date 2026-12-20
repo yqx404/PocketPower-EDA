@@ -1,0 +1,5 @@
+[
+  {"name":"示例A 仅标尺寸容量", "pack_w":15, "pack_h":20, "thickness":5, "mah":120, "yuan":null},
+  {"name":"示例B 放电不足", "pack_w":16, "pack_h":18, "thickness":5, "mah":100, "continuous_ma":300, "max_charge_ma":60, "protected":true, "yuan":null},
+  {"name":"示例C 超出板框", "pack_w":22, "pack_h":17, "thickness":5, "mah":150, "yuan":null}
+]
