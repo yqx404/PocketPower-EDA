@@ -4,8 +4,15 @@ import sys
 from pathlib import Path
 
 
+def rf_start(d):
+    """End of the usable stack. Bare FR-4 in a reserved strip is opt-in."""
+    if d.get("rf_mode", "cut") not in ("cut", "internal"):
+        raise ValueError("rf_mode")
+    return min(d["pcb_h"], d["length"]-d["rf"]) if d.get("rf_mode")=="internal" else d["pcb_h"]
+
+
 def clearance(d):
-    w,h=d["pcb_w"],d["pcb_h"]
+    w,h=d["pcb_w"],rf_start(d)
     if "stack" in d:
         a=d["stack"]
         for k in ("spacing","strip","side","end","gap","reserve"):
@@ -29,7 +36,8 @@ def check(d):
     demand = math.ceil(d["rail_v"] * d["rail_ma"] * d["margin"] /
                        (d["min_v"] * d["efficiency"]))
     issues = []
-    if d["pcb_w"] > d["width"] or d["pcb_h"] + d["rf"] > d["length"]:
+    extra = 0 if d.get("rf_mode")=="internal" else d["rf"]
+    if d["pcb_w"] > d["width"] or d["pcb_h"] + extra > d["length"]:
         issues.append("BOARD_OVERFLOW")
     space=clearance(d)
     if "stack" in d:

@@ -37,3 +37,16 @@ class StackCases(unittest.TestCase):
         self.assertNotIn("PACK_OVERFLOW",check(spec)["issues"])
         self.assertIn("PACK_OVERFLOW",check(dict(spec,pack_w=16))["issues"])
         self.assertIn("HEIGHT_OVERFLOW",check(dict(spec,thickness=5.1))["issues"])
+
+    def test_internal_rf_band(self):
+        from budget import clearance
+        spec=json.loads(Path(__file__).with_name("stack.json").read_text())
+        spec["pcb_h"]=spec["length"]
+        self.assertIn("BOARD_OVERFLOW",check(spec)["issues"])
+        spec["rf_mode"]="internal"
+        self.assertNotIn("BOARD_OVERFLOW",check(spec)["issues"])
+        self.assertEqual(clearance(spec),(14,18))
+        self.assertIn("PACK_OVERFLOW",check(dict(spec,pack_h=19))["issues"])
+        self.assertIn("BOARD_OVERFLOW",check(dict(spec,pcb_h=26))["issues"])
+        with self.assertRaises(ValueError):
+            check(dict(spec,rf_mode="disabled"))
