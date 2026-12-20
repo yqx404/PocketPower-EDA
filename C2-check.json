@@ -1,0 +1,72 @@
+{
+  "eda": [
+    {
+      "stage": "fill",
+      "parts": 24,
+      "pads": 73,
+      "nets": 12,
+      "erc": 0,
+      "drc": "passed",
+      "violations": 0,
+      "failed": 0,
+      "ratlines": 0,
+      "all_pins_match": true
+    },
+    {
+      "stage": "readback",
+      "parts": 24,
+      "pads": 73,
+      "nets": 12,
+      "erc": 0,
+      "drc": "passed",
+      "violations": 0,
+      "failed": 0,
+      "ratlines": 0,
+      "all_pins_match": true
+    }
+  ],
+  "cam": {
+    "board_mm": [
+      20.5,
+      25.0
+    ],
+    "plated": 20,
+    "vias": 18,
+    "npth": 2,
+    "probe_contacts": 73,
+    "ipc_contacts_including_vias": 91,
+    "physical_groups": 28,
+    "floating": 0,
+    "different_net_gap_mm": 0.165,
+    "rf_copper_mm2": 0.0,
+    "all_copper_to_edge_mm": 0.56,
+    "tracks_to_edge_mm": 1.06,
+    "plane_to_edge_mm": 1.1,
+    "silk_mask_gap_mm": 0.2073,
+    "paste_apertures": 53,
+    "mask_apertures": [
+      73,
+      20
+    ],
+    "errors": []
+  },
+  "stencil": {
+    "pad": "U1.9",
+    "stencil_apertures": 54,
+    "other_apertures_unchanged": 52,
+    "windows_mm": [
+      [
+        0.9,
+        0.7
+      ],
+      [
+        0.9,
+        0.7
+      ]
+    ],
+    "web_mm": 0.2,
+    "coverage_percent": 87.5,
+    "removed_mm2": 0.18
+  },
+  "archive_readback_matches": true
+}
