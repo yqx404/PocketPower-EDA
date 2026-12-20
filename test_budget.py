@@ -28,3 +28,12 @@ class Cases(unittest.TestCase):
     def test_invalid(self):
         with self.assertRaises(ValueError):
             check(dict(known, efficiency=1.2))
+
+class StackCases(unittest.TestCase):
+    def test_middle(self):
+        from budget import clearance
+        spec=json.loads(Path(__file__).with_name("stack.json").read_text())
+        self.assertEqual(clearance(spec),(14,18))
+        self.assertNotIn("PACK_OVERFLOW",check(spec)["issues"])
+        self.assertIn("PACK_OVERFLOW",check(dict(spec,pack_w=16))["issues"])
+        self.assertIn("HEIGHT_OVERFLOW",check(dict(spec,thickness=5.1))["issues"])

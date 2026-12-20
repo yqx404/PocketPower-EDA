@@ -4,6 +4,20 @@ import sys
 from pathlib import Path
 
 
+def clearance(d):
+    w,h=d["pcb_w"],d["pcb_h"]
+    if "stack" in d:
+        a=d["stack"]
+        for k in ("spacing","strip","side","end","gap","reserve"):
+            if type(a[k]) not in (float,int) or not math.isfinite(a[k]) or a[k]<=0:
+                raise ValueError(k)
+        w=min(w,a["spacing"]-a["strip"])-2*a["side"]
+        h-=2*a["end"]
+        if min(w,h,a["gap"]-a["reserve"])<=0:
+            raise ValueError("stack")
+    return round(w,5),round(h,5)
+
+
 def check(d):
     for key in ("width", "length", "rf", "pcb_w", "pcb_h", "pack_w", "pack_h",
                 "rail_v", "rail_ma", "min_v", "efficiency", "margin", "charge_ma"):
@@ -17,7 +31,14 @@ def check(d):
     issues = []
     if d["pcb_w"] > d["width"] or d["pcb_h"] + d["rf"] > d["length"]:
         issues.append("BOARD_OVERFLOW")
-    if not any(w <= d["pcb_w"] and h <= d["pcb_h"] for w, h in
+    space=clearance(d)
+    if "stack" in d:
+        t=d["thickness"]
+        if type(t) not in (float,int) or not math.isfinite(t) or t<=0:
+            raise ValueError("thickness")
+        if t+d["stack"]["reserve"]>d["stack"]["gap"]:
+            issues.append("HEIGHT_OVERFLOW")
+    if not any(w <= space[0] and h <= space[1] for w, h in
                [(d["pack_w"], d["pack_h"]), (d["pack_h"], d["pack_w"])]):
         issues.append("PACK_OVERFLOW")
     for key, target in [("continuous_ma", demand), ("max_charge_ma", d["charge_ma"])]:

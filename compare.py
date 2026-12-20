@@ -3,7 +3,7 @@ import json
 import math
 import sys
 from pathlib import Path
-from budget import check
+from budget import check, clearance
 
 
 def compare(board, offers):
@@ -20,13 +20,15 @@ def compare(board, offers):
         d = dict(board)
         for k in ("pack_w", "pack_h", "continuous_ma", "max_charge_ma", "protected"):
             d[k] = pack.get(k)
+        d["thickness"] = pack["thickness"]
+        cw,ch=clearance(d)
         r = check(d)
         if d["protected"] is False:
             r["issues"].append("NO_PROTECTION")
         if d["continuous_ma"] is not None:
             r["shortfall_ma"] = max(0, r["battery_budget_ma"] - d["continuous_ma"])
         w, h = d["pack_w"], d["pack_h"]
-        r["overflow_mm"] = min(([max(0, x-d["pcb_w"]), max(0, y-d["pcb_h"])]
+        r["overflow_mm"] = min(([max(0, round(x-cw,4)), max(0, round(y-ch,4))]
                                 for x, y in ((w,h),(h,w))), key=sum)
         hard = any(e.startswith("LOW_") or e.endswith("_OVERFLOW") or e == "NO_PROTECTION"
                    for e in r["issues"])
