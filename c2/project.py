@@ -97,7 +97,8 @@ def mount(b,pcb,library,p,f,d,cid,number):
         record(body,"PAD",dict(groupId=0,netName="",layerId=12 if dia else 1,num=str(i),
             centerX=mil(pin.x-p.x),centerY=mil(p.y-pin.y),padAngle=0,hole=hole,defaultPad=lands,
             specialPad=[],padOffsetX=0,padOffsetY=0,relativeAngle=0,plated=True,padType="NORMAL",
-            topSolderExpansion=None,bottomSolderExpansion=None,topPasteExpansion=None,bottomPasteExpansion=None,
+            topSolderExpansion=mil(.04) if p.ref=="U2" else None,bottomSolderExpansion=None,
+            topPasteExpansion=None,bottomPasteExpansion=None,
             locked=False,zIndex=i,connectMode=None,spokeSpace=None,spokeWidth=None,spokeAngle=None,padLen=0),"e"+str(i))
     if p.ref=="S1":
         for x,y,dia in b.holes:
@@ -133,6 +134,7 @@ def graphics(b,pcb):
     label(10.25,19.60,"RF / NO COPPER",.7,13)
     label(10.25,1.00,"USB   /   GUARD",.71)
     label(17.66,1.02,"5V",.74)
+    label(17.68,5.08,"G",.7)
     label(10.25,21.26,"POCKET  C2",1.45)
     label(10.25,23.43,"USB LOCK REQUIRED",.78)
     label(3.6,5.75,"T",.72)
@@ -140,7 +142,7 @@ def graphics(b,pcb):
     label(3.58,16.62,"-",.8)
     label(16.8,8.55,"K",.70)
     label(13.95,9.50,"1",.62)
-    label(10.03,12.84,"1",.63)
+    label(10.13,12.63,"1",.63)
     label(5.55,11.55,"1",.63)
     label(7.18,5.3,"1",.62)
     label(15.8,17.35,"1S 4V2",.81)
