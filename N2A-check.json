@@ -1,0 +1,87 @@
+{
+  "board": "N2A",
+  "status": "Bench only. Shared VBUS. No PC USB. No cell tracking tests.",
+  "eda": [
+    {
+      "stage": "fill",
+      "parts": 14,
+      "pads": 56,
+      "nets": 9,
+      "erc": 0,
+      "drc": "passed",
+      "violations": 0,
+      "failed": 0,
+      "ratlines": 0,
+      "all_pins_match": true
+    },
+    {
+      "stage": "readback",
+      "parts": 14,
+      "pads": 56,
+      "nets": 9,
+      "erc": 0,
+      "drc": "passed",
+      "violations": 0,
+      "failed": 0,
+      "ratlines": 0,
+      "all_pins_match": true
+    }
+  ],
+  "cam": {
+    "board_mm": [
+      20.5,
+      25.0
+    ],
+    "plated": 26,
+    "vias": 10,
+    "npth": 0,
+    "probe_contacts": 56,
+    "ipc_contacts_including_vias": 66,
+    "physical_groups": 29,
+    "floating": 0,
+    "different_net_gap_mm": 0.18,
+    "rf_copper_mm2": 0.0,
+    "all_copper_to_edge_mm": 0.61,
+    "tracks_to_edge_mm": 1.1,
+    "plane_to_edge_mm": 1.1,
+    "silk_mask_gap_mm": 0.0507,
+    "back_silk_gap": 0.22344,
+    "catalog_silk_within_0_1_mm": [
+      "SW1.7",
+      "SW1.8",
+      "U1.1",
+      "U1.4",
+      "U1.5",
+      "U1.8",
+      "U2.5",
+      "C1.1",
+      "C1.2",
+      "C2.1",
+      "C2.2",
+      "C3.1",
+      "C3.2",
+      "C4.1",
+      "C4.2"
+    ],
+    "paste_apertures": 30,
+    "mask_apertures": [
+      56,
+      26
+    ],
+    "errors": []
+  },
+  "step_models": 14,
+  "placement_rows": 14,
+  "assembly_options": {
+    "ref": "RT1",
+    "layer": "Top",
+    "terminals": [
+      "TS",
+      "GND"
+    ],
+    "footprint": "R0603",
+    "ntc": "C13564",
+    "fixed_10k": "C25804",
+    "other_parts_unchanged": 13
+  }
+}

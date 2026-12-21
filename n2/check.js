@@ -34,9 +34,9 @@ const rats = await eda.pcb_Document.getRatlines({limit:1000});
 const pn = JSON.parse(await eda.pcb_Net.getNetlist('JLCEDA'));
 const pads = (await eda.pcb_PrimitivePad.getAll()).length;
 if (exportFiles) {
-  await save('Gerber.zip', await eda.pcb_ManufactureData.getGerberFile('Pocket-N2', false, 'mm'));
-  await save('PickAndPlace.xlsx',await eda.pcb_ManufactureData.getPickAndPlaceFile("Pocket-N2","xlsx","mm"));
-  await save('netlist.ipc', await eda.pcb_ManufactureData.getIpcD356AFile('Pocket-N2'));
+  await save('Gerber.zip', await eda.pcb_ManufactureData.getGerberFile('Pocket-N2A', false, 'mm'));
+  await save('PickAndPlace.xlsx',await eda.pcb_ManufactureData.getPickAndPlaceFile("Pocket-N2A","xlsx","mm"));
+  await save('netlist.ipc', await eda.pcb_ManufactureData.getIpcD356AFile('Pocket-N2A'));
   await eda.pcb_Document.zoomToBoardOutline();
   await save('pcb.png', await eda.dmt_EditorControl.getCurrentRenderedAreaImage(tab));
 }

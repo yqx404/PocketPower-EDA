@@ -15,7 +15,7 @@ async function save(name, file) {
   }
 }
 await openDoc(board.pcb.uuid);
-const out=await eda.pcb_ManufactureData.get3DFile('Pocket-N2','step',['Component Model','Silkscreen','Via','Wire In Signal Layer'],'Outfit',false);
+const out=await eda.pcb_ManufactureData.get3DFile('Pocket-N2A','step',['Component Model','Silkscreen','Via','Wire In Signal Layer'],'Outfit',false);
 if(!out)throw Error('3D file export returned no model');
-await save('Pocket-N2.step',out);
+await save('Pocket-N2A.step',out);
 return {exported:out.name,size:out.size};

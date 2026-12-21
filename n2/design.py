@@ -1,9 +1,9 @@
-"""N2. Two-pole disconnect, unboosted 1S, shared host VBUS. Bench only."""
+"""N2A. Two-pole disconnect, unboosted 1S, shared host VBUS. Bench only."""
 from pathlib import Path
 import json
 from c2.board import Design
-STAGE=Path(__file__).resolve().parents[2]/"design"/"work"/"n2"/"Stage"
-SUPPLY={"J1":"C124381","J2":"C124381","J3":"C124375","J4":"C124375",
+STAGE=Path(__file__).resolve().parents[2]/"design"/"work"/"n2a"/"Stage"
+SUPPLY={"J1":"C124381","J2":"C124381","J3":"C124375","RT1":"C13564",
         "U1":"C5208201","U2":"C2649430","R1":"C23070","R2":"C22967","R3":"C25804",
         "C1":"C19666","C2":"C19666","C3":"C15849","C4":"C23630","SW1":"C963199"}
 def read(p):
@@ -57,7 +57,7 @@ LAYOUT={
 "C3": (16.50,10.30,270,(1.6,.8),["BAT","GND"]),
 "C4": (11.05,7.65,180,(1.6,.8),["BUS","GND"]),
 "J3": (14.94,16.9,0,(5.08,2.54),["BAT","GND"]),
-"J4": (5.56,16.9,180,(5.08,2.54),["TS","GND"])}
+"RT1":(6.077,16.90,180,(1.6,.8),["TS","GND"])}
 def build(lib=None):
     lib=lib or Library()
     b=Design()
@@ -103,7 +103,8 @@ def route(b):
     g("R2.2",13.47,11.9)
     line("PG_N",.20,"U1.6",(9.98,12.4),(10.997,13.417),(10.997,13.65))
     line("BAT",.24,"R3.2",(14.85,13.65))
-    line("TS",.2,"U1.3",(7.0,12.40),(6.83,12.57),"J4.1")
+    line("TS",.2,"U1.3",(7.0,12.40),(6.83,12.57),"RT1.1")
+    g("RT1.2",4.29,16.90,.22)
     g("U1.4",7.6,13.77,.24)
     g("U1.9",8.55,13.77,.46)
     line("GND",.3,(7.6,13.77),(8.55,13.77))

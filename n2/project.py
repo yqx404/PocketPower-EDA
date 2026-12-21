@@ -6,7 +6,7 @@ from layout import make, mil, js
 from native import record, poly, attr, common
 from .design import build, Library, LAYOUT, objs, SUPPLY
 
-ORDER="J1 J2 SW1 U2 C3 C4 U1 C1 C2 R1 R2 R3 J3 J4".split()
+ORDER="J1 J2 SW1 U2 C3 C4 U1 C1 C2 R1 R2 R3 J3 RT1".split()
 def add_native(dst,src,lib,r,loc,sch):
     key,body,att=(lib.sch if sch else lib.pcb)[r]
     x,y,ang,*extra=loc
@@ -68,13 +68,13 @@ def sheet(dst,lib):
         text(dst,x+33,y,s,13,ink)
         line(x,y-15,end,y-15)
     def note(x,y,s,color=muted):text(dst,x,y,s,10,color,False)
-    text(dst,24,660,"PocketPower   /   N2",24,ink)
+    text(dst,24,660,"PocketPower   /   N2A",24,ink)
     text(dst,355,660,"1S     +     Shared VBUS     /     No boost",14,accent)
     text(dst,893,660,"BENCH ONLY    /    01",14,warn)
     title(25,605,"01","Host headers   /   Two-pole disconnect",532)
     title(580,605,"02","Battery to system   /   Ideal diode",1090)
     title(25,344,"03","Single-cell charger   /   4.20 V,  52 mA nominal",691)
-    title(735,344,"04","Protected pack   /   Thermistor",1090)
+    title(735,344,"04","Protected pack   /   TS option",1090)
     header=(0,(-10,58),(-32,-57))
     part=(270,(14,5),(14,-9))
     loc={"J1":(78,486,*header),"J2":(235,486,*header),
@@ -83,7 +83,7 @@ def sheet(dst,lib):
          "U1":(338,207,0,(-35,61),(-35,46)),
          "C1":(93,164,*part),"C2":(557,164,*part),"R1":(195,164,*part),"R2":(475,164,*part),
          "R3":(640,164,90,(14,5),(14,-9)),"J3":(842,232,0,(-10,29),(-36,-26)),
-         "J4":(1024,232,0,(-10,29),(-36,-26))}
+         "RT1":(945,235,270,(14,6),(14,-9))}
     assert loc.keys()==LAYOUT.keys()
     def grid(x):return 5*round(x/5)
     for r,(x,y,*cfg) in loc.items():add_native(dst,lib.q,lib,r,(grid(x),grid(y),*cfg),True)
@@ -129,12 +129,14 @@ def sheet(dst,lib):
     w("PG_N",(383,197),(407,197),(407,162),at=(414,161))
     w("PG_N",(640,144),(640,115),at=(647,115))
     note(25,83,"R3 pulls PG_N to BAT for probing only. Do not connect PG_N to a 3.3 V GPIO.")
-    for x,name in [(822,"BAT"),(1004,"TS")]:
-        w(name,(x,237),(x-65,237),at=(x-63,244))
-        w("GND",(x,227),(x-65,227),at=(x-63,220))
-    note(735,159,"J3.1   +    /    J3.2   -        Protected 1S Li-ion, 4.20 V")
-    note(735,134,"J4.1   TS  /    J4.2   -        103AT-2, 10 kOhm at 25 C")
-    note(735,105,"Verify charge rating and NTC contact before use.",warn)
+    w("BAT",(820,235),(755,235),at=(759,242))
+    w("GND",(820,225),(755,225),at=(759,218))
+    w("TS",(945,255),(945,285),(1000,285),at=(966,292))
+    w("GND",(945,215),(945,190),(1000,190),at=(966,197))
+    note(735,158,"J3.1   +    /    J3.2   -       Protected 1S Li-ion, 4.20 V")
+    note(735,134,"RT1    Fit one 0603 part only.    10 kOhm at 25 C.")
+    note(735,111,"NTC   Senses PCB temperature. Verify cell tracking.")
+    note(735,88,"FIXED   10 kOhm disables temperature sensing.",warn)
     line(25,58,1090,58)
     text(dst,25,29,"NO PC USB",13,warn)
     text(dst,141,29,"The shared 5 V pin can backfeed a cable. Use a reverse-blocked bench source.",11,ink)
@@ -142,7 +144,7 @@ def sheet(dst,lib):
 IDS={"J1":(3.6,2.5,.72),"J2":(16.6,3.50,.72),"U1":(8.55,14.87,.72),"U2":(16.5,7.6,.70),
      "SW1":(5.0,7.10,.70),"C1":(6.45,8.55,.65),"C2":(9.04,8.50,.65),
      "C3":(16.50,12.95,.67),"C4":(8.42,7.12,.65),"R1":(5.00,13.2,.65),
-     "R2":(12.25,10.68,.65),"R3":(12.20,14.85,.65),"J3":(15,18.96,.70),"J4":(5.6,18.96,.70)}
+     "R2":(12.25,10.68,.65),"R3":(12.20,14.85,.65),"J3":(15,18.96,.70),"RT1":(6.08,15.36,.72)}
 def board(dst,lib,b):
     for n in sorted({p.net for p in b.pins.values()}):
         record(dst,"NET",dict(netType=None,specialColor=None,retLine=True,differentialName=None,
@@ -155,7 +157,7 @@ def board(dst,lib,b):
             origin="CENTER_MIDDLE",angle=0,reverse=False,expansion=0,mirror=False,specialColor=None))
     poly(dst,13,3,6,14.5,6)
     label(10.25,19.65,"RF / NO COPPER",.63,13)
-    label(10.25,21.10,"N2   /   VBUS LIVE",1.04)
+    label(10.25,21.10,"N2A   /   VBUS LIVE",1.04)
     label(10.25,23.15,"BENCH ONLY   -   NO PC USB",.76)
     label(3.56,1.05,"OFF",.67)
     label(16.9,1.05,"ON",.67)
@@ -163,8 +165,7 @@ def board(dst,lib,b):
     label(17.48,5.08,"G",.68)
     label(11.59,16.90,"+",.95)
     label(17.79,18.86,"-",.85)
-    label(8.94,16.90,"T",.74)
-    label(3.02,18.9,"-",.85)
+    label(6.08,18.56,"10K  0603",.70)
     label(10.25,22.18,"1S   /   4V2   /   52mA",.70,4)
     for n,width,z,(x,y),(u,v) in b.tracks:
         record(dst,"LINE",dict(**common,netName=n,layerId=z,startX=mil(x),
@@ -180,7 +181,7 @@ def generate(root):
     lib=Library()
     # The catalog's notched 0603 stencil extends 0.038 mm beyond the original mask toe.
     # Keep the native part, model, copper and paste. Expand only the local mask on R pads.
-    for ref in ("R1","R2","R3"):
+    for ref in ("R1","R2","R3","RT1"):
         fp=lib.pcb[ref][2]["Footprint"]
         for data in (lib.d,lib.s):
             for _,a in objs(data[fp],"PAD"):
@@ -194,8 +195,8 @@ def generate(root):
     sheet(sch,lib)
     make(root,json.loads((Path(__file__).resolve().parents[1]/"c2/config.json").read_text()))
     for file in [*root.glob("*.eprj3"),*root.glob("sch/*/*.esch2"),*root.glob("sch/*/*.ecfg")]:
-        file.write_text(file.read_text(encoding="utf8").replace("Concept","N2-Power"),encoding="utf8",newline="\n")
-        if file.name=="Concept.esch2":file.rename(file.with_name("N2-Power.esch2"))
+        file.write_text(file.read_text(encoding="utf8").replace("Concept","N2A-Power"),encoding="utf8",newline="\n")
+        if file.name=="Concept.esch2":file.rename(file.with_name("N2A-Power.esch2"))
     used=set()
     for r in LAYOUT:
         used.update([lib.sch[r][2]["Device"],lib.sch[r][2]["Symbol"],lib.pcb[r][2]["Footprint"]])
